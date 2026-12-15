@@ -13,17 +13,26 @@
   <main class="wrap reveal gift-page">
     <a class="home-link" href="index.html">♥ Para Valentina</a>
     <div class="gift-box"><div class="gift-icon" aria-hidden="true">✧</div><div class="eyebrow">La sorpresa es para vos</div><h1>¿Lista para<br>descubrirla?</h1><p class="reveal-copy">Hay una noche que quiero compartir con vos.<br>¿Abrís tu regalo?</p><button class="button" id="openGift" aria-expanded="false" aria-controls="ticket">Abrir mi regalo ✨</button>
-      <div class="ticket" id="ticket" aria-live="polite"><div class="tag">Una noche juntos</div><h2>¡Nos vamos al Plan!</h2><p>Entradas para ver a <strong>El Plan de la Mariposa</strong></p><p><strong>Sábado 16 de Enero - 21:30 hs - Medio y Medio</strong></p><p>Para cantar, abrazarnos y hacer de esa noche un recuerdo nuestro. 💜</p></div>
+      <div class="ticket" id="ticket" aria-live="polite"><div class="tag">Una noche juntos</div><h2>¡Nos vamos al Plan!</h2><p>Entradas para ver a <strong>El Plan de la Mariposa</strong></p><p><strong>Sábado 16 de Enero - 21:30 hs - Medio y Medio</strong></p><p>Para cantar, abrazarnos y hacer de esa noche un recuerdo nuestro. 💜</p><audio class="gift-audio" id="giftAudio" controls preload="none" aria-label="El Riesgo"><source src="el-riesgo.mp3" type="audio/mpeg">Tu navegador no puede reproducir este audio.</audio><p class="audio-status" id="audioStatus" aria-live="polite">La música es parte de tu regalo 💜</p></div>
     </div>
   </main>
   <footer class="foot">Hecho para vos, Valentina <span class="heart">♥</span></footer>
   <script>
     const button = document.getElementById('openGift');
     const ticket = document.getElementById('ticket');
+    const giftAudio = document.getElementById('giftAudio');
+    const audioStatus = document.getElementById('audioStatus');
     button.addEventListener('click', () => {
       ticket.classList.add('show');
       button.setAttribute('aria-expanded', 'true');
       button.textContent = 'La sorpresa era para vos 💜';
+      if (giftAudio.paused) {
+        giftAudio.play().then(() => {
+          audioStatus.textContent = 'El Riesgo · sonando para vos 💜';
+        }).catch(() => {
+          audioStatus.textContent = 'Tocá reproducir para escuchar tu regalo 💜';
+        });
+      }
       ticket.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest'});
     });
   </script>
