@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170b2e">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="site.css">
+  <title>Las pistas · Para Valentina</title>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><div class="stars"></div></div>
+  <main class="wrap clue-page">
+    <header class="page-heading"><a class="home-link" href="index.html">♥ Para Valentina</a><div class="eyebrow">Una cosa linda se descubre de a poquito</div><h1 class="page-title">Seguí las pistas</h1><p class="intro">Cada toque revela un pedacito más.<br>Tomate tu tiempo 💜</p></header>
+    <section aria-label="Pistas"><div class="clue-card" aria-live="polite"><div class="clue-count" id="clueCount">15 pistas · una por toque</div><div class="clue-text" id="clueText">¿Qué estaremos por hacer juntos?</div><p class="clue-hint" id="clueHint">La primera pista está esperando…</p><button class="button clue-button" id="nextClue">Descubrir primera pista ✨</button><div class="progress" id="progress" aria-hidden="true"></div></div><div class="interlude">Seguí tocando…<span>la sorpresa está cada vez más cerca</span></div></section>
+  </main>
+  <footer class="foot">Hecho para vos, Valentina <span class="heart">♥</span></footer>
+  <script>
+    const clues = [
+      'Si suenan las alarmas, vos no tengas miedo,',
+      'agárrame la mano que salgo volando;',
+      'hay superpoderes que no conocemos,',
+      'solo se despliegan si estás amando.',
+      'Qué rápido se pasa cuando estamos juntos',
+      'Vos sos mi trinchera en el fin del mundo',
+      'Como una escollera entrando en el mar',
+      'Me siento protegido por lo que me das',
+      'Si viniera un tsunami,',
+      'un estresazo,',
+      'un aguijón,',
+      'yo con vos lo canto, lo vuelvo canción.',
+      'Al parecer, hay una luz',
+      'en el túnel de la vida',
+      'En la mía, fuiste vos salvándome la mía'
+    ];
+    const next = document.getElementById('nextClue');
+    const text = document.getElementById('clueText');
+    const count = document.getElementById('clueCount');
+    const hint = document.getElementById('clueHint');
+    const progress = document.getElementById('progress');
+    progress.innerHTML = clues.map(() => '<i></i>').join('');
+    let index = 0;
+    next.addEventListener('click', () => {
+      if (index >= clues.length) return;
+      text.textContent = '“' + clues[index] + '”';
+      text.style.animation = 'none'; void text.offsetWidth; text.style.animation = '';
+      progress.children[index].classList.add('done');
+      index++;
+      if (index === clues.length) {
+        count.textContent = `Pista ${index} de ${clues.length}`;
+        hint.textContent = 'Ya tenés todas las pistas. ¿Se te ocurre qué plan nos espera?';
+        next.textContent = 'Descubrir el regalo 💜';
+        next.addEventListener('click', () => { window.location.href = 'regalo.html'; }, { once: true });
+      } else {
+        count.textContent = `Pista ${index} de ${clues.length}`;
+        hint.textContent = 'Cada vez falta menos…';
+        next.textContent = index === clues.length - 1 ? 'Una pista más…' : 'Seguir descubriendo ✨';
+      }
+    });
+  </script>
+</body>
+</html>
+
